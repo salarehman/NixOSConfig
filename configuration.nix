@@ -97,28 +97,6 @@ services.xserver = {
 		pulse.enable = true;
 	};
 
-<<<<<<< HEAD
-    services.displayManager = {
-	autoLogin = {
-		enable = false;
-		user = "sabotabby";
-		};
-    };
-    
-
-    
-
-    
-  
-   programs.steam.enable = true;
-
-
-	services.displayManager.defaultSession = "niri";
-
-	services.displayManager.sddm = {
-  		enable = true;
-  		wayland.enable = true;
-=======
 	services.displayManager = {
 	  sddm = {
 	    enable = true;
@@ -129,7 +107,6 @@ services.xserver = {
 	    enable = false;
 	    user = "sabotabby";
 	  };
->>>>>>> 53d120e (more tidy, niri tweak and some othe rearrangement)
 	};
 
 	programs.niri.enable = true; 
