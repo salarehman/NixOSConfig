@@ -3,8 +3,6 @@
   inputs = {
     nixpkgs.url = "github:NixOS/nixpkgs/nixos-26.11";
 
-    hermes-agent.url = "github:NousResearch/hermes-agent";
-
     home-manager = {
       url = "github:nix-community/home-manager/release-26.11";
       inputs.nixpkgs.follows = "nixpkgs";
@@ -17,9 +15,16 @@
 
     # For EXWM
     emacs-overlay.url = "github:nix-community/emacs-overlay";
+
+
+
+  sddm-tui.url = "github:qboileau/sddm-tui";
+  sddm-tui.inputs.nixpkgs.follows = "nixpkgs";
   };
 
-  outputs = { self, nixpkgs, home-manager, emacs-overlay, ... } @ inputs:
+
+  
+  outputs = { self, nixpkgs, home-manager, emacs-overlay, sddm-tui,  ... } @ inputs:
   let
     lib = nixpkgs.lib;
   in {
@@ -40,6 +45,9 @@
                sabotabby = import ./home.nix;
             };
            } 
+
+          inputs.sddm-tui.nixosModules.default
+
           { nixpkgs.overlays = [ emacs-overlay.overlays.default ]; }
         ];
       };

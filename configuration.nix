@@ -2,7 +2,7 @@
 # your system.  Help is available in the configuration.nix(5) man page
 # and in the NixOS manual (accessible by running ‘nixos-help’).
 
-{ config, pkgs, home-manager, lib, ... }:
+{ config, pkgs, home-manager, lib, sddm-tui, ... }:
 
 
 {
@@ -77,6 +77,11 @@ services.displayManager = {
   sddm = {
     enable = true;
     wayland.enable = true;
+
+    tui = {
+      enable = true;
+      variant = "nixos-spin";
+    };
   };
   defaultSession = "niri";
   autoLogin = {
