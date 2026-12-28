@@ -73,45 +73,35 @@
 #	fsType = "ext4";
 #	};
 
-services.xserver = {
-  enable = true;
-
-  # Real display manager — this is what puts a login screen on boot
-  displayManager.gdm.enable = true;
-
-  # Optional: default to Niri at the login screen
-  displayManager.defaultSession = "niri";
-
-  windowManager.session = lib.singleton {
-    name = "exwm-doom";
-    start = ''
-          exec /etc/profiles/per-user/sabotabby/bin/emacs \
-         --load $HOME/.config/doom/doom.d/exwm-start.el
-    '';
-    
+services.displayManager = {
+  sddm = {
+    enable = true;
+    wayland.enable = true;
+  };
+  defaultSession = "niri";
+  autoLogin = {
+    enable = false;
+    user = "sabotabby";
   };
 };
 
+services.xserver = {
+  enable = true;
+  windowManager.session = lib.singleton {
+    name = "exwm-doom";
+    start = ''
+      exec /etc/profiles/per-user/sabotabby/bin/emacs \
+        --load $HOME/nixos/doom.d/exwm-start.el
+    '';
+  };
+};
+
+programs.niri.enable = true;
+   
 	services.pipewire = {
     		enable = true;
 		pulse.enable = true;
 	};
-
-	services.displayManager = {
-	  sddm = {
-	    enable = true;
-	    wayland.enable = true;
-	  };
-	  defaultSession = "niri";
-	  autoLogin = {
-	    enable = false;
-	    user = "sabotabby";
-	  };
-	};
-
-	programs.niri.enable = true; 
-
-   
   environment.systemPackages = with pkgs; [
 	neovim  	
  	wget
