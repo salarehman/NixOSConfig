@@ -112,7 +112,14 @@ services.xserver = {
    programs.steam.enable = true;
 
 
-   programs.niri.enable = true; 
+	services.displayManager.defaultSession = "niri";
+
+	services.displayManager.sddm = {
+  		enable = true;
+  		wayland.enable = true;
+	};
+
+	programs.niri.enable = true; 
 
    
   environment.systemPackages = with pkgs; [
