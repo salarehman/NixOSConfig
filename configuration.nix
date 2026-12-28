@@ -92,11 +92,12 @@ services.xserver = {
   };
 };
 
-    services.pipewire = {
-    	enable = true;
-	    pulse.enable = true;
+	services.pipewire = {
+    		enable = true;
+		pulse.enable = true;
 	};
 
+<<<<<<< HEAD
     services.displayManager = {
 	autoLogin = {
 		enable = false;
@@ -117,6 +118,18 @@ services.xserver = {
 	services.displayManager.sddm = {
   		enable = true;
   		wayland.enable = true;
+=======
+	services.displayManager = {
+	  sddm = {
+	    enable = true;
+	    wayland.enable = true;
+	  };
+	  defaultSession = "niri";
+	  autoLogin = {
+	    enable = false;
+	    user = "sabotabby";
+	  };
+>>>>>>> 53d120e (more tidy, niri tweak and some othe rearrangement)
 	};
 
 	programs.niri.enable = true; 
